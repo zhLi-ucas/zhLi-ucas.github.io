@@ -26,7 +26,7 @@ import { remarkReadingTime } from "./src/plugins/remark-reading-time.mjs";
 
 // https://astro.build/config
 export default defineConfig({
-	site: "https://richard-dick.github.io/",
+	site: "https://zhli-ucas.github.io/",
 	base: "/",
 	trailingSlash: "always",
 	integrations: [
