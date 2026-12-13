@@ -81,13 +81,11 @@ const bannerOffset =
 		{import.meta.env.PROD && analyticsConfig.enable && (
 			<>
 				<script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${analyticsConfig.id}`}></script>
-				<script is:inline define:vars={{ gaId: analyticsConfig.id }}>
-					window.dataLayer = window.dataLayer || [];
-					function gtag(){dataLayer.push(arguments);}
-					window.gtag = gtag;
-					gtag('js', new Date());
-					gtag('config', gaId);
-				</script>
+				<script is:inline set:html={`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+window.gtag = gtag;
+gtag('js', new Date());
+gtag('config', ${JSON.stringify(analyticsConfig.id)});`} />
 			</>
 		)}
 
